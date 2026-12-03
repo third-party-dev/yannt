@@ -163,7 +163,7 @@ def code_html(n, mode):
             continue
         k, num, code = m.group(1), m.group(2), m.group(3)
         anchor = f"<a id='f{n}-L{k}'></a>" if (n, int(k)) in needed else ""
-        out.append(f"<div class='l'>{anchor}<span class='n'>{num}</span>{rewrite(code, n, mode)}</div>")
+        out.append(f"<div class='l'><span class='n'>{anchor}{num}</span><span class='c'>{rewrite(code, n, mode)}&#8203;</span></div>")
     return "\n".join(out), bad
 
 def defs_html(n, mode):

@@ -1,0 +1,29 @@
+@page{size:A4;margin:22mm 18mm 22mm 20mm;
+  @top-left{content:string(chap);font:8pt var(--sans);color:#667}
+  @top-right{content:string(sect);font:8pt var(--sans);color:#667}
+  @bottom-center{content:counter(page);font:8pt var(--sans);color:#445}}
+@page cover{margin:0;@top-left{content:none}@top-right{content:none}@bottom-center{content:none}}
+@page front{@top-left{content:none}@top-right{content:none}}
+html{font-size:10pt}
+.titlepage{page:cover;height:297mm;box-sizing:border-box;padding:80mm 24mm 0;background:#14233a;color:#f2f5f9;break-after:page}
+.titlepage .title{font:700 32pt/1.1 var(--sans);color:#fff;margin:0 0 8mm}
+.titlepage .sub{font:13pt var(--sans);color:#9fb6d6;margin:0 0 30mm}
+.titlepage .meta{font:9pt var(--mono);color:#9fb6d6;line-height:1.7}
+nav.toc{page:front;break-after:page}
+.toc-title{font:700 20pt var(--sans);color:var(--accent);margin:0 0 6mm;bookmark-level:1;string-set:chap "Contents",sect ""}
+.toc-list{list-style:none;margin:0;padding:0}
+.toc-list li{margin:0;padding:.1em 0}
+.toc-list .toc-l1{margin-top:.7em;font:700 1em var(--sans)}
+.toc-list .toc-l2{padding-left:1.4em}
+.toc-list a{color:inherit}
+.toc-list a::after{content:leader('.') target-counter(attr(href),page)}
+.toc-list .num{color:var(--muted);margin-right:.3em}
+section.part{break-before:page}
+h1{string-set:chap attr(data-running),sect "";bookmark-level:1;break-after:avoid;margin-top:0}
+h2{string-set:sect attr(data-running);bookmark-level:2;break-after:avoid}
+h3{bookmark-level:3;break-after:avoid}
+h4,h5,h6{bookmark-level:none;break-after:avoid}
+.no-bookmark{bookmark-level:none}
+.no-running{string-set:none}
+.code .l{break-inside:avoid}
+table,figure,.note{break-inside:avoid}

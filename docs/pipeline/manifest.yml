@@ -1,0 +1,36 @@
+# The outline of the book. Order here is order in every output.
+title: Sample Toolkit Manual
+subtitle: A worked example of the markdown + HTML + generated-content pipeline
+author: Docs Team
+version: "0.1"
+toc_depth: 2          # heading levels shown in the TOC
+number_depth: 3       # heading levels that get section numbers
+theme: themes/theme.css
+
+parts:
+  - id: preface
+    type: md
+    src: content/00-preface.md
+    numbered: false            # every heading in this part is unnumbered
+
+  - id: guide
+    type: md
+    src: content/10-guide.md   # headings start at "#": they are shifted by level_offset
+    level_offset: 0
+
+  - id: reference
+    type: html                 # hand-written HTML fragment, used as is
+    src: content/20-reference.html
+
+  - id: listing
+    type: generated            # a script emits the fragment + a symbol table
+    generator: generators/listing.py
+    args: ["sample_code"]
+    numbered: false
+
+  - id: epub-notes
+    type: md
+    src: content/30-ebook-only.md
+    targets: [epub]            # only appears in the EPUB
+
+# man and info pages: planned, see PLAN-posix-pages.md

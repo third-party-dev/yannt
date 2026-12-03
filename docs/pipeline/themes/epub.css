@@ -1,0 +1,9 @@
+body{margin:0 .8em;line-height:1.45}
+h1{margin-top:1em}
+.titlepage{text-align:center;margin-top:30%}.titlepage .title{font-size:2em}.titlepage .meta{font-family:monospace;font-size:.8em;opacity:.7}
+/* hanging indent instead of table layout: friendlier to small e-ink readers */
+.code{display:block;font-size:.72em}
+.code .l{display:block;padding-left:3.4em;text-indent:-3.4em;white-space:pre-wrap;overflow-wrap:anywhere}
+.code .n{display:inline-block;width:2.8em;margin-right:.6em;text-align:right;text-indent:0;opacity:.55}
+.code .c{display:inline;white-space:pre-wrap}
+nav ol{list-style:none;padding-left:1em}

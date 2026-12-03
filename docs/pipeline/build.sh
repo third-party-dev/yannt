@@ -1,0 +1,7 @@
+#!/bin/sh
+# Usage: ./build.sh [--targets pdf,epub,web] [--manifest manifest.yml]
+set -e
+cd "$(dirname "$0")"
+docker build -q -t docpipe -f Dockerfile . >/dev/null
+mkdir -p build out
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work docpipe "$@"

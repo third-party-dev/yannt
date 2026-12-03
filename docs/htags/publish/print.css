@@ -5,7 +5,7 @@
   @bottom-center{content:counter(page);font:8pt "Liberation Sans",sans-serif;color:#445}
   @top-center{content:none}}
 @page cover{margin:0;@top-left{content:none}@top-right{content:none}@bottom-center{content:none}}
-@page front{@top-left{content:none}@top-right{content:none}@bottom-center{content:counter(page,lower-roman)}}
+@page front{@top-left{content:none}@top-right{content:none}@bottom-center{content:counter(page)}}
 @page body{@bottom-center{content:counter(page)}}
 html{font:9.5pt/1.45 "Liberation Serif",serif;color:#1d232b}
 body{margin:0}
@@ -16,7 +16,7 @@ a{color:inherit;text-decoration:none}
 .cover .sub{font:14pt "Liberation Sans",sans-serif;color:#9fb6d6;margin:0 0 40mm}
 .cover .meta{font:9pt "DejaVu Sans Mono",monospace;color:#9fb6d6;line-height:1.7}
 /* toc */
-.toc{page:front;counter-reset:page 1}
+.toc{page:front}
 .toc h1{font:700 20pt "Liberation Sans",sans-serif;margin:0 0 6mm;border-bottom:1pt solid #1d3b6b;padding-bottom:2mm;bookmark-level:1;bookmark-label:"Contents"}
 .toc h3{font:700 9pt "Liberation Sans",sans-serif;margin:4mm 0 1mm;color:#1d3b6b;string-set:none;bookmark-level:none}
 .toc ul{list-style:none;margin:0;padding:0}
@@ -24,7 +24,7 @@ a{color:inherit;text-decoration:none}
 .toc a::after{content:leader('.') target-counter(attr(href),page)}
 .toc h3 a::after{content:leader(' ') target-counter(attr(href),page);font-weight:400}
 /* body */
-.body{page:body;counter-reset:page 1}
+.body{page:body}
 h1.part{font:700 17pt/1.2 "Liberation Sans",sans-serif;color:#1d3b6b;margin:0 0 5mm;padding-bottom:2mm;border-bottom:1.2pt solid #1d3b6b;
   string-set:part content(),file "";bookmark-level:1;break-before:page}
 section.file{margin:0 0 7mm}
@@ -35,8 +35,10 @@ ul.defs li{display:inline;margin-right:3mm}
 ul.defs li::before{content:"\25B8 ";color:#1d3b6b}
 ul.defs a{color:#0b4f9c}
 .code{font:__CODEPT__/1.32 "DejaVu Sans Mono",monospace;tab-size:4}
-.l{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:3.5em;text-indent:-3.5em;break-inside:avoid}
-.n{display:inline-block;width:2.9em;margin-right:.6em;text-align:right;text-indent:0;color:#99a}
+.code{display:table;table-layout:fixed;width:100%}
+.l{display:table-row}
+.c{display:table-cell;white-space:pre-wrap;overflow-wrap:anywhere}
+.n{display:table-cell;width:3.6em;padding-right:.6em;text-align:right;white-space:nowrap;color:#99a}
 .code a{color:#0b4f9c;border-bottom:.3pt dotted #6c93c6}
 em.comment{color:#5b6b7a;font-style:italic}em.sharp{color:#9a4d00}em.brace{color:inherit}em.warned{background:#fff3b0}em.string{text-decoration:none;color:#2c6e49}
 strong.reserved{color:#0b3d82;font-weight:700}

@@ -34,7 +34,7 @@ Set these as environment variables:
 | `SCOPE` | `src/` | Comma-separated path prefixes (relative to the source root) to include |
 | `TITLE` | `thirdparty_pparse` | Cover title, EPUB title and output file name |
 | `SUBTITLE` | `Annotated source reference` | Cover subtitle |
-| `PAPER` | `A4` | PDF paper size, such as `A4` or `Letter` |
+| `PAPER` | `A4` | PDF page size preset: `A4`, `Letter`, `A5`, `B5` or `6x9in`. Smaller presets use tighter margins and a smaller code font. Other values are passed to CSS `@page size` as is |
 
 Examples:
 
@@ -60,10 +60,20 @@ The source root and site title for the htags stage are set separately: `./run.sh
 - EPUB: edit `publish/epub.css`. It sets no background colors so reading apps can apply their own light and dark themes.
 - Both stylesheets are mounted at run time, so CSS edits need no image rebuild. Just re-run `./publish.sh`.
 
+## Symbol reference and exclusions
+
+- Every identifier that htags links to a definitions page (`D/`), a references page (`R/`) or a uses page (`Y/`) links to a block in the **Symbol reference** appendix. Each entry shows the file, the line and the code line, and links back to the source. In the PDF each entry is prefixed with its page number (`p.12`). In the EPUB the appendix is split into one chapter per letter.
+- Only entries inside `SCOPE` are listed. A symbol with no entries in scope is left as plain text.
+- Names that are not worth linking are excluded per language, chosen by file extension:
+  - Python: generated at build time from `keyword` and `builtins`, plus `self`, `cls` and dunder names (`__init__`, `__name__`, ...).
+  - C/C++, JavaScript/TypeScript and shell: starter lists in `publish/excludes/<language>.txt` (one name per line, `#` comments). Edit them freely.
+  - Add extra Python names with `publish/excludes/python.txt`.
+- There is no frequency threshold yet.
+
 ## Limitations
 
-- Only links that point to a single definition inside `SCOPE` stay clickable. htags's "multiple defined" and "used in N places" pages are not part of the PDF or EPUB, so those identifiers become plain text.
-- The full tree (about 6,400 files) is too large for a single PDF, so keep `SCOPE` to the modules you need. Rendering time grows with page count.
+- The full tree (about 6,400 files) is too large for a single PDF, so keep `SCOPE` to the modules you need. For the 154 files in `src/`, the PDF is about 1,400 pages and 23 MB, and takes about 4.5 minutes to render.
+- Page numbers are continuous and match your PDF viewer's page index (the cover is page 1).
 - Long code lines wrap in the PDF and EPUB. The line numbers stay aligned through a hanging indent.
 - The EPUB has been checked for well-formedness and link targets only. It has not been validated with `epubcheck`.
 

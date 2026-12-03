@@ -1,0 +1,26 @@
+/* Shared by every target. Headings and "visual headings" share one look. */
+:root{--fg:#1d232b;--bg:#fff;--accent:#1d3b6b;--link:#0b4f9c;--muted:#667;--rule:#d0d7e2;--panel:#e8eef7;
+  --serif:"Liberation Serif",Georgia,serif;--sans:"Liberation Sans",Helvetica,Arial,sans-serif;--mono:"DejaVu Sans Mono",Menlo,Consolas,monospace}
+body{font-family:var(--serif);line-height:1.5;color:var(--fg)}
+a{color:var(--link);text-decoration:none}
+/* outline headings (hN), visual headings (.hN) and re-styled headings (.as-hN) */
+h1,.h1,.as-h1,h2,.h2,.as-h2,h3,.h3,.as-h3,h4,.h4,.as-h4,h5,.h5,.as-h5,h6,.h6,.as-h6{font-family:var(--sans);color:var(--accent);line-height:1.2;font-weight:700;display:block;margin:1.2em 0 .4em}
+h1,.h1,.as-h1{font-size:1.9em}
+h2,.h2,.as-h2{font-size:1.5em}
+h3,.h3,.as-h3{font-size:1.25em}
+h4,.h4,.as-h4{font-size:1.05em}
+h5,.h5,.as-h5{font-size:1em}
+h6,.h6,.as-h6{font-size:.95em;color:var(--muted)}
+.secnum{margin-right:.4em;color:var(--muted)}
+img,svg{max-width:100%}
+figure{margin:1em 0;text-align:center}figcaption{font-size:.85em;color:var(--muted)}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid var(--rule);padding:.25em .6em;text-align:left}th{background:var(--panel)}
+code{font-family:var(--mono);font-size:.88em}
+.note{border-left:3px solid var(--accent);background:var(--panel);padding:.1em 1em;margin:1em 0}
+/* source listings */
+.code{display:table;table-layout:fixed;width:100%;font:.78em/1.35 var(--mono)}
+.code .l{display:table-row}
+.code .n{display:table-cell;width:3.4em;padding-right:.7em;text-align:right;white-space:nowrap;color:var(--muted)}
+.code .c{display:table-cell;white-space:pre-wrap;overflow-wrap:anywhere}
+.code a{color:inherit;border-bottom:1px dotted var(--link)}
+.kw{color:#0b3d82;font-weight:600}.st{color:#2c6e49}.cm{color:#5b6b7a;font-style:italic}.nu{color:#9a4d00}
