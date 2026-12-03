@@ -1,0 +1,4 @@
+# Shell names that are not worth linking
+if then else elif fi for while until do done case esac in function select time return exit break continue
+echo cd pwd export unset local readonly shift set test read printf eval exec source trap true false
+ls cat grep sed awk cut sort uniq head tail mkdir rm cp mv chmod find xargs tr wc dirname basename

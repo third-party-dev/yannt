@@ -1,0 +1,7 @@
+FROM debian:stable-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        python3 weasyprint poppler-utils \
+        fonts-liberation fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /work
+ENTRYPOINT ["python3", "/publish/build.py"]

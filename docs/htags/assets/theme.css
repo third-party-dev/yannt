@@ -1,0 +1,58 @@
+
+/* ===== polished theme (appended to htags style.css) ===== */
+:root{--bg:#fbfbfa;--fg:#24292f;--muted:#6e7781;--link:#0b60c9;--visited:#6f42c1;--border:#d8dee4;
+ --panel:#f3f4f6;--hover:#eaf2ff;--accent:#0b60c9;--comment:#6a737d;--sharp:#b35900;--brace:#a0a0a0;--warn:#fff3b0;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+html[data-theme=dark]{--bg:#0f1217;--fg:#d5dbe3;--muted:#8b949e;--link:#6cb2ff;--visited:#b394f6;--border:#2b323c;
+ --panel:#171c24;--hover:#1c2736;--accent:#6cb2ff;--comment:#7d8794;--sharp:#e3a05a;--brace:#6b7480;--warn:#4a4210}
+html{color-scheme:light dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;padding:0 24px 60px;padding-top:56px}
+pre,code{font-family:var(--mono);font-size:13px;line-height:1.45}
+pre{margin:0;overflow-x:auto}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+a:visited{color:var(--link)}
+hr{border:0;border-top:1px solid var(--border);margin:14px 0}
+h1.title{color:var(--fg);font-size:1.8em;margin:.6em 0 .2em}
+h2.header{color:var(--fg);font-size:1.1em;font-weight:600;margin:.8em 0 .4em;word-break:break-all}
+.poweredby{color:var(--muted);font-size:12px}
+.curline:hover{background:var(--hover)}
+em.comment{color:var(--comment)}em.sharp{color:var(--sharp)}em.brace{color:var(--brace)}em.warned{background:var(--warn)}
+em.string{text-decoration:none;color:var(--accent)}
+strong.reserved{color:var(--accent)}
+ol{padding-left:2em}li{margin:1px 0}
+th,td{padding:2px 8px}
+#guide{background:var(--panel);border-color:var(--border)}
+/* top bar */
+#xbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;gap:12px;align-items:center;padding:8px 24px;
+ background:var(--panel);border-bottom:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+#xbar .xhome{font-weight:600;white-space:nowrap}
+#xsearchwrap{position:relative;flex:1;max-width:720px}
+#xsearch{width:100%;box-sizing:border-box;padding:7px 12px;font-size:14px;color:var(--fg);background:var(--bg);
+ border:1px solid var(--border);border-radius:6px;outline:none}
+#xsearch:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+#xresults{position:absolute;top:100%;left:0;right:0;margin:4px 0 0;padding:4px;list-style:none;max-height:70vh;overflow-y:auto;
+ background:var(--bg);border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#xresults li{margin:0;padding:5px 8px;border-radius:5px;cursor:pointer;display:flex;gap:8px;align-items:baseline}
+#xresults li.sel,#xresults li:hover{background:var(--hover)}
+#xresults .k{font-size:10px;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);border-radius:3px;padding:0 4px;min-width:3.2em;text-align:center}
+#xresults .n{font-family:var(--mono);font-size:13px;color:var(--fg)}
+#xresults .p{margin-left:auto;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:50%;direction:rtl}
+#xresults mark{background:transparent;color:var(--accent);font-weight:700}
+#xresults .more{color:var(--muted);cursor:default;font-size:12px}
+#xtheme{font-size:18px;line-height:1;padding:5px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
+#xtheme:hover{border-color:var(--accent)}
+
+/* ===== mobile ===== */
+body{padding-bottom:80px;-webkit-text-size-adjust:100%}
+table.flist{display:block;overflow-x:auto}
+#xsearch{font-size:16px} /* >=16px stops iOS zoom-on-focus */
+#xbar .xhome,#xtheme{min-height:36px}
+@media (max-width:700px){
+  body{padding-left:10px;padding-right:10px;padding-top:52px}
+  #xbar{padding:6px 10px;gap:8px}
+  #xbar .xhome{font-size:0}#xbar .xhome::before{content:"\2302";font-size:20px}
+  #xresults{position:fixed;top:48px;left:6px;right:6px;margin:0;max-height:calc(100vh - 60px)}
+  #xresults li{flex-wrap:wrap;padding:9px 8px}
+  #xresults .p{margin-left:0;max-width:100%;flex-basis:100%;direction:ltr}
+  pre,code{font-size:12px}
+  #guide ul{width:auto;overflow-x:auto;white-space:nowrap}
+}

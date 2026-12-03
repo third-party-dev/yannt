@@ -1,0 +1,7 @@
+# JavaScript/TypeScript names that are not worth linking
+break case catch class const continue debugger default delete do else export extends finally for function if import in
+instanceof let new return super switch this throw try typeof var void while with yield async await of static get set
+true false null undefined NaN Infinity
+any string number boolean unknown never object symbol bigint interface type enum namespace readonly public private protected
+console Object Array String Number Boolean Math JSON Promise Map Set Date Error RegExp Symbol window document process require module exports
+length push pop map filter reduce forEach then catch toString
