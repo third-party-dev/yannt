@@ -1,5 +1,5 @@
 html[data-theme=dark]{--fg:#d5dbe3;--bg:#0f1217;--accent:#8db8ff;--link:#6cb2ff;--muted:#8b949e;--rule:#2b323c;--panel:#171c24}
-html{color-scheme:light dark}
+html{color-scheme:light dark;scroll-padding-top:max(3.5rem,10vh)}
 body{margin:0;background:var(--bg);color:var(--fg);font-size:16px}
 .topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.5em 1.2em;background:var(--panel);border-bottom:1px solid var(--rule);font-family:var(--sans)}
 .topbar .home{font-weight:700;color:var(--fg)}
@@ -9,6 +9,7 @@ nav.side{flex:0 0 17em;font:.85em var(--sans);position:sticky;top:3em;align-self
 nav.side ol,.toc-list{list-style:none;margin:0;padding:0}
 nav.side li{padding:.15em 0}nav.side .toc-l1{margin-top:.7em;font-weight:700}nav.side .toc-l2{padding-left:1em}
 .toc-list .toc-l2{padding-left:1.2em}
+.toc-list a:hover{text-decoration:underline}
 main{flex:1;min-width:0;max-width:52em;padding-bottom:4em}
 .pager{display:flex;justify-content:space-between;margin-top:3em;padding-top:1em;border-top:1px solid var(--rule);font-family:var(--sans)}
 .code{overflow-x:auto}

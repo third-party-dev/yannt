@@ -126,6 +126,25 @@ def filter_targets(sec, target):
             el.getparent().remove(el)
 
 
+def slugify(text):
+    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    return s or "section"
+
+
+def assign_heading_ids(part):
+    """Give every heading without an id a stable slug of its text (unique within the part),
+    so anchors do not change when headings are reordered."""
+    used = {el.get("id") for el in part.root.iter() if el.get("id") and el is not part.root}
+    for h in part.root.iter(*HEAD):
+        if h.get("id"):
+            continue
+        base = slugify(h.text_content())
+        cand, n = base, 1
+        while cand in used:
+            cand = f"{base}-{n}"; n += 1
+        h.set("id", cand); used.add(cand)
+
+
 def namespace_ids(part, book):
     local = {}
     for el in part.root.iter():
@@ -242,6 +261,7 @@ def assemble(manifest, target, root, build):
         load_part(part, root, build)
         shift_headings(part.root, part.level_offset)
         filter_targets(part.root, target)
+        assign_heading_ids(part)
         namespace_ids(part, book)
         collect_assets(part, book, root)
         book.parts.append(part)

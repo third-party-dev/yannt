@@ -25,7 +25,7 @@ parts:
   - id: listing
     type: generated            # a script emits the fragment + a symbol table
     generator: generators/listing.py
-    args: ["sample_code"]
+    args: ["sample_code", "--notice", "charset_normalizer/NOTICE.txt"]
     numbered: false
 
   - id: epub-notes

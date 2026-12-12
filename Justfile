@@ -46,3 +46,10 @@ builddocs:
     ./docs/builders/api/build-docs.sh
     ./docs/builders/pandoc/build-docs.sh
     ./docs/builders/docusaurus/build-docs.sh
+
+b9s:
+    b9s web --listen "$(hostname).vinnie.work:7979"
+
+webdocs:
+    python3 -m http.server -b $(hostname).vinnie.work 3232
+
