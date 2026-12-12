@@ -1,0 +1,9 @@
+# Pygments style names. Each palette can override individual token colors.
+light:
+  style: default
+  colors: {}
+dark:
+  style: monokai
+  colors: {}
+# Map source-root-relative filename globs to Pygments lexer aliases.
+lexers: {}

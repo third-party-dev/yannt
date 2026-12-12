@@ -18,6 +18,10 @@ for (const [path, url] of Object.entries(assets)) {
     'src="' + escapeAttribute(source) + '"',
     'src="' + escapeAttribute(url) + '"',
   );
+  content = content.replaceAll(
+    'href="' + escapeAttribute(source) + '"',
+    'href="' + escapeAttribute(url) + '"',
+  );
 }
 ---
 

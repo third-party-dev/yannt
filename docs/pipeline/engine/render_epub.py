@@ -51,7 +51,7 @@ def render(book, root, build, out):
         ids[fn] = {e.get("id") for e in tree.iter() if e.get("id")}
     for fn, x in allx.items():
         for h in re.findall(r'href="([^"]*)"', x):
-            if re.match(r"^[a-z]+:", h) or h == "style.css":
+            if re.match(r"^[a-z]+:", h) or h == "style.css" or h.removeprefix("assets/") in book.assets:
                 continue
             f, _, fr = h.partition("#"); f = f or fn
             if f not in ids or (fr and fr not in ids[f]):

@@ -22,12 +22,15 @@ Copy `out/astro/src/content/docs/docs/name-of-manual/` into your site's
 `src/content/docs/docs/`. Choose the final path when exporting so cross-page
 URLs match that path. The prefix uses lowercase slugs. For a site configured
 with `base: '/project'`, also pass `--astro-base /project`.
+The export defaults to URLs without trailing slashes, matching
+`trailingSlash: 'never'`. For a site using `trailingSlash: 'always'`, pass
+`--astro-trailing-slash always`.
 
 The generator preserves the pipeline's heading and source line IDs. For example,
 with the default prefix a post can link to the first assignment of `best_guess`:
 
 ```markdown
-[Where the CLI sets `best_guess`](/manual/listing-file-charset-normalizer-cli-main-py/#listing--charset-normalizer-cli-main-py-L235)
+[Where the CLI sets `best_guess`](/manual/listing-file-charset-normalizer-cli-main-py#listing--charset-normalizer-cli-main-py-L235)
 ```
 
 To include the listing and comments on the same page, use an MDX post. For a post

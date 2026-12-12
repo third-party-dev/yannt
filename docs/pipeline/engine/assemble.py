@@ -203,8 +203,10 @@ def _unlink(a):
 
 
 def collect_assets(part, book, root):
-    for img in part.root.iter("img"):
-        src = img.get("src", "")
+    elements = [*part.root.iter("img"), *part.root.xpath('.//a[@data-source-download]')]
+    for img in elements:
+        attribute = "href" if img.tag == "a" else "src"
+        src = img.get(attribute, "")
         if not src or re.match(r"^[a-z]+:", src) or src.startswith("data:"):
             continue
         for base in (part.srcdir, root, os.path.join(root, "assets")):
@@ -214,7 +216,7 @@ def collect_assets(part, book, root):
                 if book.assets.get(name, p) != p:
                     err(f"asset name clash: {name}")
                 book.assets[name] = p
-                img.set("src", "assets/" + name)
+                img.set(attribute, "assets/" + name)
                 break
         else:
             err(f"[{part.id}] missing asset {src}")

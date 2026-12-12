@@ -25,7 +25,25 @@ parts:
   - id: listing
     type: generated            # a script emits the fragment + a symbol table
     generator: generators/listing.py
-    args: ["sample_code", "--notice", "charset_normalizer/NOTICE.txt"]
+    args: ["sample_code",
+      "--notice", "charset_normalizer/NOTICE.txt",
+      "--config", "themes/source.yml",
+      "--resolver", "python",
+      "--resolver", "global",
+      "--ignore-file", "../.publishignore",
+    ]
+    numbered: false
+
+  - id: anotherlisting
+    type: generated            # a script emits the fragment + a symbol table
+    generator: generators/listing.py
+    args: ["../../packages/hft",
+      #"--notice", "charset_normalizer/NOTICE.txt",
+      "--config", "themes/source.yml",
+      "--resolver", "python",
+      "--resolver", "global",
+      "--ignore-file", "../../docs/pipeline/.publishignore",
+    ]
     numbered: false
 
   - id: epub-notes

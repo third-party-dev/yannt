@@ -15,7 +15,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
 class Routes:
-    def __init__(self, prefix, base, parts):
+    def __init__(self, prefix, base, parts, trailing_slash="never"):
         self.prefix = prefix.strip("/")
         base = base.strip("/")
         if not all(SLUG.fullmatch(segment) for segment in self.prefix.split("/")):
@@ -29,6 +29,7 @@ class Routes:
         if len(ids) != len(set(ids)):
             raise ValueError("Astro part IDs must be unique")
         self.url = "/" + "/".join(filter(None, (base, self.prefix))) + "/"
+        self.suffix = "/" if trailing_slash == "always" else ""
 
 
 def frontmatter(**values):
@@ -68,7 +69,7 @@ def render(book, root, out, routes):
     imports = "./_pipeline"
     contents = []
     for part in book.parts:
-        retarget(part.root, book, "/", part.id, prefix=routes.url)
+        retarget(part.root, book, routes.suffix, part.id, prefix=routes.url)
         (fragments / f"{part.id}.html").write_text(serialize(part.root) + "\n", encoding="utf-8")
 
         page = frontmatter(title=part.title, tableOfContents={
@@ -81,7 +82,7 @@ def render(book, root, out, routes):
             "\n<PipelineContent html={html} />\n"
         )
         (pages / f"{part.id}.mdx").write_text(page, encoding="utf-8")
-        contents.append(f'<li><a href="{routes.url}{part.id}/">{escape(part.title)}</a></li>')
+        contents.append(f'<li><a href="{routes.url}{part.id}{routes.suffix}">{escape(part.title)}</a></li>')
 
     index = frontmatter(title=book.meta["title"], slug=routes.prefix)
     if subtitle := book.meta.get("subtitle"):

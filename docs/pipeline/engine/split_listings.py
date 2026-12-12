@@ -2,6 +2,7 @@
 
 import lxml.html as LH
 from lxml.etree import SubElement
+from copy import deepcopy
 
 from assemble import Part, err
 
@@ -32,6 +33,8 @@ def split(book):
             page.spec["source_path"] = page.title
             page.spec["source_index"] = part.id
             page.root = LH.Element("section", {"class": "part", "id": page_id})
+            for style in part.root.xpath('./style[@data-source-style]'):
+                page.root.append(deepcopy(style))
             back = SubElement(page.root, "p")
             link = SubElement(back, "a", href="#" + part.id)
             link.text = "Source listing index"

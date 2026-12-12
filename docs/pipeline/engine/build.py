@@ -13,6 +13,8 @@ ap.add_argument("--build", default="build")
 ap.add_argument("--out", default="out")
 ap.add_argument("--astro-prefix", default="manual", help="Starlight content path for the export")
 ap.add_argument("--astro-base", default="/", help="Astro site's configured base URL path")
+ap.add_argument("--astro-trailing-slash", choices=("never", "always"), default="never",
+                help="Match Astro trailingSlash (default: never)")
 a = ap.parse_args()
 root, build, out = a.root, os.path.join(a.root, a.build), os.path.join(a.root, a.out)
 manifest = assemble.load_manifest(os.path.join(root, a.manifest))
@@ -23,7 +25,8 @@ for target in [t for t in a.targets.split(",") if t]:
         render_man.render(manifest, root, out); continue
     if target == "astro":
         try:
-            astro_routes = render_astro.Routes(a.astro_prefix, a.astro_base, manifest["parts"])
+            astro_routes = render_astro.Routes(a.astro_prefix, a.astro_base, manifest["parts"],
+                                             trailing_slash=a.astro_trailing_slash)
         except ValueError as exc:
             ap.error(str(exc))
     book = assemble.assemble(manifest, "web" if target == "astro" else target, root, build)
