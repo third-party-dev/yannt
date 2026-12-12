@@ -266,8 +266,10 @@ for f, src in sources.items():
             out.append(piece); pos = c1
         out.append(html.escape(text[pos:]))
         rows.append(f'<div class="l"><span class="n" id="{ids_of(sl, ln)}">{ln}</span><span class="c">{"".join(out)}&#8203;</span></div>')
+    body.append(f'<section class="source-file" data-source-file="{html.escape(rel(f), quote=True)}">')
     body.append(f'<h2 class="unnumbered" id="file-{sl}" data-toc="{html.escape(rel(f))}">{html.escape(rel(f))}</h2>')
     body.append('<div class="code">' + "".join(rows) + "</div>")
+    body.append("</section>")
 
 for name, ds in defs.items():
     for s, ln, kind in ds:

@@ -10,6 +10,9 @@ nav.side ol,.toc-list{list-style:none;margin:0;padding:0}
 nav.side li{padding:.15em 0}nav.side .toc-l1{margin-top:.7em;font-weight:700}nav.side .toc-l2{padding-left:1em}
 .toc-list .toc-l2{padding-left:1.2em}
 .toc-list a:hover{text-decoration:underline}
+.toc-list ul{list-style:none;padding-left:1em}
+.toc-list summary{cursor:pointer}
+.toc-list a[aria-current=page]{font-weight:700}
 main{flex:1;min-width:0;max-width:52em;padding-bottom:4em}
 .pager{display:flex;justify-content:space-between;margin-top:3em;padding-top:1em;border-top:1px solid var(--rule);font-family:var(--sans)}
 .code{overflow-x:auto}

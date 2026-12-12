@@ -1,0 +1,70 @@
+---
+interface Props {
+  html: string;
+}
+
+const { html } = Astro.props;
+const assets = import.meta.glob('./assets/*', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>;
+const escapeAttribute = (value: string) =>
+  value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+let content = html;
+for (const [path, url] of Object.entries(assets)) {
+  const source = path.replace('./assets/', 'assets/');
+  content = content.replaceAll(
+    'src="' + escapeAttribute(source) + '"',
+    'src="' + escapeAttribute(url) + '"',
+  );
+}
+---
+
+<div class="pipeline-content" set:html={content} />
+
+<style is:global>
+  .pipeline-content [id] {
+    scroll-margin-top: max(3.5rem, 10vh);
+  }
+
+  .pipeline-content .secnum {
+    margin-inline-end: 0.4em;
+  }
+
+  .pipeline-content .code {
+    overflow-x: auto;
+    font: 0.875rem/1.5 var(--sl-font-mono, monospace);
+  }
+
+  .pipeline-content .code .l {
+    display: grid;
+    grid-template-columns: 4em 1fr;
+  }
+
+  .pipeline-content .code .l,
+  .pipeline-content .code .l > span {
+    margin: 0;
+  }
+
+  .pipeline-content .code .n {
+    padding-inline-end: 1em;
+    color: var(--sl-color-gray-3);
+    text-align: end;
+    user-select: none;
+  }
+
+  .pipeline-content .code .c {
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .pipeline-content .code .kw {
+    font-weight: 600;
+  }
+
+  .pipeline-content .code .cm {
+    color: var(--sl-color-gray-3);
+  }
+</style>

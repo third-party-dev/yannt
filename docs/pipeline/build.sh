@@ -1,5 +1,5 @@
 #!/bin/sh
-# Usage: ./build.sh [--targets pdf,epub,web] [--manifest manifest.yml]
+# Usage: ./build.sh [--targets pdf,epub,web,astro] [--manifest manifest.yml]
 set -e
 cd "$(dirname "$0")"
 docker build -q -t docpipe -f Dockerfile . >/dev/null

@@ -285,14 +285,15 @@ def serialize(el, xml=False):
     return s
 
 
-def retarget(sec, book, ext, current):
-    """Point links to other parts at their own files (for multi-file outputs)."""
+def retarget(sec, book, ext, current, prefix=""):
+    """Point links to other parts at their output pages."""
     for a in sec.iter("a"):
         h = a.get("href", "")
         if h.startswith("#") and len(h) > 1:
             pid = book.idmap.get(h[1:])
             if pid and pid != current:
-                a.set("href", f"{pid}{ext}{h}" if h[1:] != pid else f"{pid}{ext}")
+                page = f"{prefix}{pid}{ext}"
+                a.set("href", page + h if h[1:] != pid else page)
 
 
 def toc_html(book, ext=None, current=None, flat=True):
