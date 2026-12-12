@@ -1,16 +1,20 @@
 # Publish a source tree
 
 The listing generator publishes every regular file and symbolic link under its
-source root. Web and Astro give each file its own page and a collapsible directory
-sidebar. PDF and EPUB include the same files in the combined listing.
+source root. Web and Astro give each file its own page and nest its directory
+tree under the listing's collapsible sidebar entry. Open **Overview** in that
+entry to read the listing's introduction. PDF and EPUB include the same files
+in the combined listing.
 
 Configure the generated part in the manifest. Generator paths such as `src`,
-`--config` and `--references` are relative to the pipeline root. Paths in ignore
+`--config` and `--references` are relative to the manifest directory. Paths in ignore
 patterns and reference records are relative to the source root.
 
 ```yaml
 - id: listing
   type: generated
+  title: Project source
+  intro: content/project-source.md
   generator: generators/listing.py
   args:
     - ../../my-project
@@ -30,10 +34,15 @@ patterns and reference records are relative to the source root.
   numbered: false
 ```
 
-The source directory must be available inside the build container. The standard
-wrapper mounts the pipeline directory. To publish another tree with that wrapper,
-place it within the mounted directory and use its relative path, or run the
-Python build driver in an environment with the dependencies from `Dockerfile`.
+`title` changes the listing page heading and sidebar label. Optional `intro`
+points to a Markdown or HTML fragment relative to the manifest and replaces the
+default “Generated from” paragraph. Links and images in the introduction resolve
+relative to that file. The file index and source notice are still generated.
+Set these fields separately on each listing. Omitting them uses the defaults.
+
+The standard wrapper mounts the repository. The source directory must be
+available inside that mount. For trees outside the repository, use the Python
+build driver with the dependencies from `Dockerfile`.
 
 ## File selection
 

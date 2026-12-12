@@ -27,3 +27,10 @@ h4,h5,h6{bookmark-level:none;break-after:avoid}
 .no-running{string-set:none}
 .code .l{break-inside:avoid}
 table,figure,.note{break-inside:avoid}
+
+.api-reference[data-api-depth="1"] > h1 { bookmark-level: 2; }
+.api-reference[data-api-depth="2"] > h1 { bookmark-level: 3; }
+.api-reference[data-api-depth="3"] > h1 { bookmark-level: 4; }
+.api-reference[data-api-depth="1"] > section > h2:not(.no-bookmark) { bookmark-level: 3; }
+.api-reference[data-api-depth="2"] > section > h2:not(.no-bookmark) { bookmark-level: 4; }
+.api-reference[data-api-depth="3"] > section > h2:not(.no-bookmark) { bookmark-level: 5; }

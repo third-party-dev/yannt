@@ -3,7 +3,7 @@
 <section class="titlepage">
   <h1 class="title">{{ meta.title }}</h1>
   <p class="sub">{{ meta.subtitle }}</p>
-  <p class="meta">{{ meta.author }} &middot; v{{ meta.version }}<br/>{{ date }}</p>
+  <p class="meta">{% if meta.author %}{{ meta.author }}{% endif %}{% if meta.author and meta.version %} &middot; {% endif %}{% if meta.version %}v{{ meta.version }}{% endif %}{% if meta.author or meta.version %}<br/>{% endif %}{{ date }}</p>
 </section>
 <nav class="toc"><h1 class="toc-title">Contents</h1>{{ toc }}</nav>
 {{ body }}

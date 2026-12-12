@@ -21,9 +21,10 @@ It is still in the outline (it has a number and an anchor) but it looks like an 
 ## Cross references
 
 - To another part: see [the reference chapter](20-reference.html) or [one of its sections](20-reference.html#options).
-- To code: [`Walker.seen`](sym:seen) links to the method definition. In the
+- To an API member: see [`Walker.seen`](api:walker.Walker.seen) for its signature, docstring and source link.
+<!-- - To code: [`Walker.seen`](sym:seen) links to the method definition. In the
   [listing](@listing), uses of the local variable `seen` inside `count_unique` link to its
-  first assignment.
+  first assignment. -->
 - Class references work the same way: [`Circle`](sym:Circle).
 
 ## Target specific content
@@ -43,6 +44,18 @@ This paragraph only appears on the **website**.
 <div class="epub-only">
 
 This paragraph only appears in the **EPUB**.
+
+</div>
+
+<div class="man-only">
+
+This paragraph appears in the **man page**.
+
+</div>
+
+<div class="info-only">
+
+This paragraph appears in **Info**.
 
 </div>
 

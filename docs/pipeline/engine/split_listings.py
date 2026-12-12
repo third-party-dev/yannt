@@ -9,7 +9,7 @@ from assemble import Part, err
 
 def split(book):
     parts = []
-    used = {part.id for part in book.parts}
+    used = set(book.known)
     for part in book.parts:
         parts.append(part)
         files = part.root.xpath('./section[@data-source-file]')
@@ -29,6 +29,7 @@ def split(book):
                 continue
             used.add(page_id)
             page = Part({"id": page_id, "type": "generated", "numbered": False})
+            book.known[page_id] = page.spec
             page.title = section.get("data-source-file")
             page.spec["source_path"] = page.title
             page.spec["source_index"] = part.id
@@ -42,10 +43,5 @@ def split(book):
             item = SubElement(index, "li")
             link = SubElement(item, "a", href="#" + anchor)
             link.text = page.title
-            for element in page.root.iter():
-                if element.get("id"):
-                    book.idmap[element.get("id")] = page_id
             parts.append(page)
     book.parts = parts
-    for heading in book.outline:
-        heading["part"] = book.idmap[heading["id"]]

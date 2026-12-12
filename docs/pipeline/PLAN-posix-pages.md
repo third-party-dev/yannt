@@ -1,8 +1,8 @@
 # Plan: man pages and info pages
 
-Status: **plan only, nothing implemented.** Assumes the base pipeline in this directory
-(manifest, assembler, PDF/EPUB/web renderers) works. As of writing, the base example has
-not yet been run successfully end to end, so step 0 below is a gate.
+The pipeline now emits man and Info from the assembled manual. See the
+[build and selector documentation](README.md) for current commands. This
+plan records the design that preceded implementation.
 
 ## Goal
 

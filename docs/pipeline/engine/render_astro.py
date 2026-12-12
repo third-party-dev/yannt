@@ -3,12 +3,13 @@
 import re
 import json
 import shutil
+from collections import defaultdict
 from html import escape
 from pathlib import Path
 
 import yaml
 
-from assemble import retarget, serialize
+from assemble import nested_toc_html, retarget, serialize, toc_entries, toc_tree
 
 
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -23,7 +24,7 @@ class Routes:
         if base and not all(SLUG.fullmatch(segment) for segment in base.split("/")):
             raise ValueError("--astro-base must be a path of lowercase slugs, such as /project")
 
-        ids = [part["id"] for part in parts if not part.get("targets") or "web" in part["targets"]]
+        ids = [part["id"] for part in parts if not part.get("targets") or {"web", "astro"}.intersection(part["targets"])]
         if any(not isinstance(pid, str) or not SLUG.fullmatch(pid) or pid == "index" for pid in ids):
             raise ValueError("Astro part IDs must be lowercase slugs other than 'index'")
         if len(ids) != len(set(ids)):
@@ -34,6 +35,34 @@ class Routes:
 
 def frontmatter(**values):
     return "---\n" + yaml.safe_dump(values, allow_unicode=True, sort_keys=False) + "---\n"
+
+
+def landing_toc(book, routes):
+    by_part = defaultdict(list)
+    for entry in toc_entries(book):
+        by_part[entry["part"]].append(entry)
+
+    entries = []
+    page_starts = set()
+    for part in book.parts:
+        headings = by_part[part.id] or [{"id": part.id, "part": part.id, "title": part.title,
+                                         "num": "", "book_level": 1}]
+        page_starts.add(headings[0]["id"])
+        entries.extend(headings)
+
+    def href(entry):
+        page = f"{routes.url}{entry['part']}{routes.suffix}"
+        return page if entry["id"] in page_starts else f"{page}#{entry['id']}"
+
+    return nested_toc_html(toc_tree(entries, href), tag="ul")
+
+
+def embed_fragment(name):
+    return (
+        "\nimport PipelineContent from './_pipeline/PipelineContent.astro';\n"
+        f"import html from './_pipeline/{name}.html?raw';\n"
+        "\n<PipelineContent html={html} />\n"
+    )
 
 
 def render(book, root, out, routes):
@@ -58,35 +87,33 @@ def render(book, root, out, routes):
     source_files = {
         routes.url + part.id: {
             "path": part.spec["source_path"],
-            "index": part.spec["source_index"],
+            "index": routes.url + part.spec["source_index"],
         }
         for part in book.parts if "source_path" in part.spec
     }
     (fragments / "source-files.json").write_text(json.dumps(source_files, ensure_ascii=False), encoding="utf-8")
+    api_pages = {
+        routes.url + part.id: routes.url + part.spec["api_parent"]
+        for part in book.parts if part.spec.get("api_parent")
+    }
+    (fragments / "api-pages.json").write_text(json.dumps(api_pages, ensure_ascii=False), encoding="utf-8")
     for name, source in book.assets.items():
         shutil.copyfile(source, assets / name)
 
-    imports = "./_pipeline"
-    contents = []
-    for part in book.parts:
+    for order, part in enumerate(book.parts, 1):
         retarget(part.root, book, routes.suffix, part.id, prefix=routes.url)
         (fragments / f"{part.id}.html").write_text(serialize(part.root) + "\n", encoding="utf-8")
 
-        page = frontmatter(title=part.title, tableOfContents={
+        page = frontmatter(title=part.title, sidebar={"order": order}, tableOfContents={
             "minHeadingLevel": 1,
-            "maxHeadingLevel": max(1, min(6, book.meta.get("toc_depth", 2))),
+            "maxHeadingLevel": max(2 if part.kind == "api-page" else 1, min(6, book.meta.get("toc_depth", 2))),
         })
-        page += (
-            f"\nimport PipelineContent from '{imports}/PipelineContent.astro';\n"
-            f"import html from '{imports}/{part.id}.html?raw';\n"
-            "\n<PipelineContent html={html} />\n"
-        )
-        (pages / f"{part.id}.mdx").write_text(page, encoding="utf-8")
-        contents.append(f'<li><a href="{routes.url}{part.id}{routes.suffix}">{escape(part.title)}</a></li>')
+        (pages / f"{part.id}.mdx").write_text(page + embed_fragment(part.id), encoding="utf-8")
 
-    index = frontmatter(title=book.meta["title"], slug=routes.prefix)
+    index = frontmatter(title=book.meta["title"], slug=routes.prefix, sidebar={"order": 0})
+    intro = ""
     if subtitle := book.meta.get("subtitle"):
-        index += f"\n<p>{escape(subtitle)}</p>\n"
-    index += "\n<ul>\n" + "\n".join(contents) + "\n</ul>\n"
-    (pages / "index.md").write_text(index, encoding="utf-8")
+        intro = f"<p>{escape(subtitle)}</p>\n"
+    (fragments / "index.html").write_text(intro + landing_toc(book, routes) + "\n", encoding="utf-8")
+    (pages / "index.mdx").write_text(index + embed_fragment("index"), encoding="utf-8")
     print(f"astro -> {export} ({routes.url})")

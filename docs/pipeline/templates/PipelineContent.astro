@@ -14,6 +14,7 @@ const escapeAttribute = (value: string) =>
 let content = html;
 for (const [path, url] of Object.entries(assets)) {
   const source = path.replace('./assets/', 'assets/');
+  content = content.replaceAll('src="' + escapeAttribute(source) + '#', 'src="' + escapeAttribute(url) + '#');
   content = content.replaceAll(
     'src="' + escapeAttribute(source) + '"',
     'src="' + escapeAttribute(url) + '"',
@@ -32,6 +33,16 @@ for (const [path, url] of Object.entries(assets)) {
     scroll-margin-top: max(3.5rem, 10vh);
   }
 
+  .pipeline-content .api-signature {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .pipeline-content .api-summary-signature {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
   .pipeline-content .secnum {
     margin-inline-end: 0.4em;
   }
@@ -43,7 +54,7 @@ for (const [path, url] of Object.entries(assets)) {
 
   .pipeline-content .code .l {
     display: grid;
-    grid-template-columns: 4em 1fr;
+    grid-template-columns: 4em minmax(0, 1fr) auto;
   }
 
   .pipeline-content .code .l,

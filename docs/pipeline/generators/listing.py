@@ -74,13 +74,14 @@ def main():
     def destination(ref):
         return '#' + anchor(ref['target'], ref['target_line'])
 
-    body = ['<h1 class="unnumbered" data-toc="Source Listing">Source Listing</h1>',
-            '<p>Generated from <code>' + html.escape(args.src) + '</code>.</p>',
+    body = ['<h1 class="unnumbered" id="source-listing" data-source-listing>Source Listing</h1>',
+            '<p data-source-intro>Generated from <code>' + html.escape(args.src) + '</code>.</p>',
             '<style data-source-style="true">' + css + '</style>']
     for name, path in zip(names, files):
         slug = ids[name]
         kind, value = entries[name]
-        body.append(f'<section class="source-file" data-source-file="{html.escape(name, quote=True)}">')
+        body.append(f'<section class="source-file" data-source-file="{html.escape(name, quote=True)}" '
+                    f'data-source-root="{html.escape(args.src, quote=True)}">')
         body.append(f'<h2 class="unnumbered" id="file-{slug}" data-toc="{html.escape(name, quote=True)}">{html.escape(name)}</h2>')
         if kind == 'symlink':
             body.append('<p>Symbolic link to <code>' + html.escape(value) + '</code>.</p>')
@@ -102,7 +103,7 @@ def main():
                 if number == len(lines) and text == '' and number > 1:
                     break
                 content = render_line(text, styles[number], by_line[number], destination)
-                body.append(f'<div class="l"><span class="n" id="{anchor(name, number)}">{number}</span>'
+                body.append(f'<div class="l"><span class="n" data-source-line="{number}" id="{anchor(name, number)}">{number}</span>'
                             f'<span class="c">{content}&#8203;</span></div>')
             body.append('</div>')
         body.append('</section>')

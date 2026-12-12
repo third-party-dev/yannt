@@ -24,3 +24,10 @@ code{font-family:var(--mono);font-size:.88em}
 .code .c{display:table-cell;white-space:pre-wrap;overflow-wrap:anywhere}
 .code a{color:inherit;border-bottom:1px dotted var(--link)}
 .kw{color:#0b3d82;font-weight:600}.st{color:#2c6e49}.cm{color:#5b6b7a;font-style:italic}.nu{color:#9a4d00}
+
+.api-signature { white-space: pre-wrap; overflow-wrap: anywhere; }
+.api-summary li { margin-bottom: .65em; }
+.api-summary li p { margin: .15em 0 0; }
+.api-summary-signature { display: block; overflow-wrap: anywhere; }
+.api-label { font-weight: bold; }
+.source-api-link { margin-inline-start: .6em; }

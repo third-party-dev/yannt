@@ -22,8 +22,20 @@ parts:
     type: html                 # hand-written HTML fragment, used as is
     src: content/20-reference.html
 
+  - id: api
+    type: api
+    title: Sample Toolkit API
+    provider: python
+    root: sample_code
+    modules: [walker, shapes]
+    source_part: listing
+    attachments:
+      - {owner: walker.Walker, slot: tutorial, part: guide}
+
   - id: listing
-    type: generated            # a script emits the fragment + a symbol table
+    type: generated
+    title: Sample Toolkit Source
+    intro: content/25-source-intro.md
     generator: generators/listing.py
     args: ["sample_code",
       "--notice", "charset_normalizer/NOTICE.txt",
@@ -34,8 +46,9 @@ parts:
     ]
     numbered: false
 
-  - id: anotherlisting
-    type: generated            # a script emits the fragment + a symbol table
+  - id: hft-listing
+    type: generated
+    title: thirdparty.yannt.transformers Source
     generator: generators/listing.py
     args: ["../../packages/hft",
       #"--notice", "charset_normalizer/NOTICE.txt",
@@ -46,9 +59,33 @@ parts:
     ]
     numbered: false
 
+  - id: thirdparty-pparse
+    type: generated
+    title: thirdparty.pparse Source
+    generator: generators/listing.py
+    args: ["../../packages/thirdparty_pparse/src",
+      #"--notice", "charset_normalizer/NOTICE.txt",
+      "--config", "themes/source.yml",
+      "--resolver", "python",
+      "--resolver", "global",
+      "--ignore-file", "../../../docs/pipeline/.publishignore",
+    ]
+    numbered: false
+
   - id: epub-notes
     type: md
     src: content/30-ebook-only.md
     targets: [epub]            # only appears in the EPUB
 
-# man and info pages: planned, see PLAN-posix-pages.md
+man:
+  - name: sample-toolkit
+    section: 7
+    title: Use the sample documentation toolkit
+    source: Sample Toolkit
+    select:
+      - {part: reference}
+      - {heading: guide--target-specific-content}
+
+info:
+  - name: sample-toolkit
+    include: [preface, guide, reference, listing]
