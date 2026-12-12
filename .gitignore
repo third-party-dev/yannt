@@ -6,6 +6,8 @@
 **/build/
 **/VERSION
 
+backlog
+
 upstream/
 cache/
 outputs/
@@ -20,3 +22,10 @@ tests/labs/ignored
 
 Miniconda3-latest-Linux-x86_64.sh
 typst
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
