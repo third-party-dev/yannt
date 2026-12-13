@@ -15,6 +15,7 @@ models/
 
 configs/auto_install
 packages/thirdparty_pparse
+packages/thirdparty_docpub
 packages/thirdparty_pparse_rust
 *.xml
 docs/ignored
