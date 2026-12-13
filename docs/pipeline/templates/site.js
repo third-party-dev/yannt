@@ -1,1 +1,0 @@
-document.getElementById("theme").onclick=function(){var r=document.documentElement,t=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch(e){}};

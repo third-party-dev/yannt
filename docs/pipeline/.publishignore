@@ -1,9 +1,0 @@
-README.md
-
-**.egg-info
-**/__pycache__
-
-.mypy_cache/
-
-**.pb
-**.bfbs
