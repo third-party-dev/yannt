@@ -37,6 +37,7 @@ typst
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+.beads/issues.jsonl
 
 # Until the hooks are absolutely necessary.
 .claude/
