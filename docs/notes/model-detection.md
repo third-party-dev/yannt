@@ -141,16 +141,28 @@
 
 ## --- Unverified ---
 
+
+
 ### TensorRT
 
 - Target Specific Runtime
 - files: *.engine, *.plan
 
+- Examples:
+  - https://huggingface.co/Tencent-Hunyuan/TensorRT-engine
+  - https://huggingface.co/ruffy369/Depth-Anything-2-Tensorrt-Engine
+  - https://huggingface.co/loreleva/yolov8
+
 ### RKNN
 
 - Target Specific Runtime
 - files: *.rknn
-- UNVERIFIED `52 4b 4e 4e`
+- Magic Bytes: `52 4b 4e 4e`
+
+- Examples:
+  - https://huggingface.co/rk-transformers/all-MiniLM-L6-v2
+  - https://huggingface.co/dulimov/AuraFace-v1-rk3588
+  - https://huggingface.co/happyme531/Florence-2-base-ft-ONNX-RKNN2
 
 ### Hailo
 

@@ -1,0 +1,8 @@
+{
+    "files.exclude": {
+        "**/.beads": true,
+        "**/.claude": true,
+        "**/.codex": true,
+        "**/.cursor": true
+    }
+}

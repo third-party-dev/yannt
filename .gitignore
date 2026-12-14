@@ -8,10 +8,17 @@
 
 backlog
 
+# Upstream code
 upstream/
+
+# Cached dependencies
 cache/
+
+# Build and Script Products
 outputs/
-models/
+
+# Artifact Imports
+imports/
 
 configs/auto_install
 packages/thirdparty_pparse
@@ -38,3 +45,6 @@ typst
 
 # bv (b9s) local config and caches
 .bv/
+
+.pytest_cache/
+.ruff_cache/
